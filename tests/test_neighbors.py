@@ -27,7 +27,7 @@ def sparse_kde_data():
     expect_score_fp = -759.831
     expect_score_fs = -781.567
     cell = np.array([4, 4])
-    expect_score_periodic = -456.744
+    expect_score_periodic = -467.088
     return {
         "samples": samples,
         "sample_results": sample_results,
@@ -98,9 +98,7 @@ def test_fs_fp_imcompatibility(sparse_kde_data):
 def covariance_data():
     X = np.array([[1, 2], [3, 3], [4, 6]])
     expected_cov = np.array([[2.33333333, 2.83333333], [2.83333333, 4.33333333]])
-    expected_cov_periodic = np.array(
-        [[1.12597216, 0.45645371], [0.45645371, 0.82318948]]
-    )
+    expected_cov_periodic = np.array([[0.34375, -0.15625], [-0.15625, 0.34375]])
     cell = np.array([3, 3])
     return {
         "X": X,
@@ -126,6 +124,21 @@ def test_covariance_periodic(covariance_data):
         covariance_data["cell"],
     )
     np.testing.assert_allclose(cov, covariance_data["expected_cov_periodic"])
+
+
+@pytest.mark.parametrize("cell_length", [1, 2 * np.pi, 10])
+def test_covariance_periodic_shift(cell_length):
+    """Test that the covariance does not change if the samples move in the cell."""
+    rng = np.random.default_rng(0)
+    cell = np.array([cell_length, 2 * cell_length])
+    X = cell * rng.normal(0.5, 0.05, size=(50, 2))
+    weights = rng.random(50)
+    # far from the cell boundaries, the usual covariance is a good approximation
+    cov = _covariance(X, weights, cell)
+    np.testing.assert_allclose(cov, _covariance(X, weights, None), rtol=1e-2)
+    for shift in [0.3, 0.5, 0.9]:
+        X_shifted = (X + shift * cell) % cell
+        np.testing.assert_allclose(_covariance(X_shifted, weights, cell), cov)
 
 
 def test_effdim():
