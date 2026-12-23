@@ -589,17 +589,11 @@ def _covariance(X: np.ndarray, sample_weights: np.ndarray, cell: np.ndarray):
     if cell is None:
         xm = np.average(X, axis=0, weights=sample_weights / totw)
     else:
-        sumsin = np.average(
-            np.sin(X) * (2 * np.pi) / cell,
-            axis=0,
-            weights=sample_weights / totw,
-        )
-        sumcos = np.average(
-            np.cos(X) * (2 * np.pi) / cell,
-            axis=0,
-            weights=sample_weights / totw,
-        )
-        xm = np.arctan2(sumsin, sumcos)
+        # map the cell to the unit circle to get the circular mean
+        angles = X * (2 * np.pi) / cell
+        sumsin = np.average(np.sin(angles), axis=0, weights=sample_weights / totw)
+        sumcos = np.average(np.cos(angles), axis=0, weights=sample_weights / totw)
+        xm = np.arctan2(sumsin, sumcos) * cell / (2 * np.pi)
 
     xxm = X - xm
     if cell is not None:
