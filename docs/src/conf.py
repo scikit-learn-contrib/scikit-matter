@@ -106,6 +106,11 @@ html_theme = "pydata_sphinx_theme"
 html_theme_options = {
     "github_url": "https://github.com/scikit-learn-contrib/scikit-matter",
     "use_edit_page_button": True,
+    "logo": {
+        "image_light": "../logo/scikit-matter-horizontal.svg",
+        "image_dark": "../logo/scikit-matter-horizontal-dark.svg",
+        "alt_text": "scikit-matter",
+    },
 }
 
 html_context = {
@@ -126,14 +131,7 @@ html_title = f"{project} v{release}"
 # A shorter title for the navigation bar.  Default is the same as html_title.
 # html_short_title = None
 
-# The name of an image file (relative to this directory) to place at the top
-# of the sidebar.
-# html_logo = "images/logo.png"
-
-# The name of an image file (within the static path) to use as favicon of the
-# docs.  This file should be a Windows icon file (.ico) being 16x16 or 32x32
-# pixels large.
-# html_favicon = None
+html_favicon = "../logo/scikit-matter-64.png"
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
