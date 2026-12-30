@@ -107,8 +107,8 @@ html_theme_options = {
     "github_url": "https://github.com/scikit-learn-contrib/scikit-matter",
     "use_edit_page_button": True,
     "logo": {
-        "image_light": "../logo/scikit-matter.svg",
-        "image_dark": "../logo/scikit-matter-dark.svg",
+        "image_light": "../logo/scikit-matter-horizontal.svg",
+        "image_dark": "../logo/scikit-matter-horizontal-dark.svg",
         "alt_text": "scikit-matter",
     },
 }
