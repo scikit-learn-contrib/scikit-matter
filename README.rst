@@ -1,8 +1,6 @@
-.. image:: /skmatterlogo.png
+.. image:: https://raw.githubusercontent.com/scikit-learn-contrib/scikit-matter/main/docs/logo/scikit-matter-outlined.svg
    :alt: scikit-matter logo
-   :width: 200px
-=============
-
+   :width: 300px
 
 |tests| |codecov| |pypi| |conda| |docs-stable| |docs-latest| |doi|
 
